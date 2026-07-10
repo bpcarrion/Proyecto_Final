@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestión de Notas</title>
+</head>
+<body>
+  <h2>Nueva Nota</h2>
+  <form action="/guardar_nota" method="POST">
+    <input type="number" name="estudiante_id" placeholder="ID del estudiante" required>
+    <input type="text" name="materia" placeholder="Materia" required>
+    <input type="number" step="0.01" min="0" max="20" name="nota" placeholder="Nota (0-20)" required>
+    <button type="submit">Guardar</button>
+  </form>
+
+  <p><a href="/">Volver a estudiantes</a></p>
+
+  <h2>Lista de Notas</h2>
+  <table border="1">
+    <tr>
+      <th>ID</th>
+      <th>Estudiante</th>
+      <th>Materia</th>
+      <th>Nota</th>
+      <th>Acciones</th>
+    </tr>
+
+    {% for nota in notas %}
+    <tr>
+      <td>{{ nota[0] }}</td>
+      <td>{{ nota[1] }} {{ nota[2] }}</td>
+      <td>{{ nota[3] }}</td>
+      <td>{{ nota[4] }}</td>
+      <td>
+        <a href="/editar_nota/{{ nota[0] }}">Editar</a> |
+        <a href="/eliminar_nota/{{ nota[0] }}" onclick="return confirm('¿Seguro?')">Eliminar</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

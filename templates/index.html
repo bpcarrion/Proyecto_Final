@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD Estudiantes</title>
+</head>
+<body>
+  <h2>Nuevo Estudiante</h2>
+  <form action="/guardar_estudiante" method="POST">
+    <input type="text" name="nombre" placeholder="Nombre" required>
+    <input type="text" name="apellido" placeholder="Apellido" required>
+    <input type="number" name="edad" placeholder="Edad" required>
+    <input type="email" name="correo" placeholder="Correo" required>
+    <button type="submit">Guardar</button>
+  </form>
+
+  <p>
+    <a href="/notas">Ir a gestión de notas</a> |
+    <a href="/json/estudiantes">Ver estudiantes en JSON</a> |
+    <a href="/json/notas">Ver notas en JSON</a>
+  </p>
+
+  <h2>Lista de Estudiantes</h2>
+  <table border="1">
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Apellido</th>
+      <th>Edad</th>
+      <th>Correo</th>
+      <th>Acciones</th>
+    </tr>
+
+    {% for est in estudiantes %}
+    <tr>
+      <td>{{ est[0] }}</td>
+      <td>{{ est[1] }}</td>
+      <td>{{ est[2] }}</td>
+      <td>{{ est[3] }}</td>
+      <td>{{ est[4] }}</td>
+      <td>
+        <a href="/editar_estudiante/{{ est[0] }}">Editar</a> |
+        <a href="/eliminar_estudiante/{{ est[0] }}" onclick="return confirm('¿Seguro que deseas eliminar?')">Eliminar</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
